@@ -1,0 +1,27 @@
+2026-01-11 22:08:21,126 - INFO - Environment Setup:
+2026-01-11 22:08:21,126 - INFO -   Python Version: 3.11.5
+2026-01-11 22:08:21,126 - INFO -   PID: 10108
+2026-01-11 22:08:27,798 - INFO -   PyTorch Version: 2.2.0+cu121
+2026-01-11 22:08:27,894 - INFO -   CUDA Available: True
+2026-01-11 22:08:27,900 - INFO -   GPU Name: NVIDIA GeForce GTX 1650
+2026-01-11 22:08:27,900 - INFO - Starting training for 2 epochs with batch size 32...
+2026-01-11 22:08:27,901 - INFO - Checkpoints will be saved to results/checkpoints
+2026-01-11 22:08:27,901 - INFO - Epoch 1/2 started.
+2026-01-11 22:08:28,902 - INFO - Epoch 1, Step 2/10 - Loss: 1.0302
+2026-01-11 22:08:29,903 - INFO - Epoch 1, Step 4/10 - Loss: 0.9893
+2026-01-11 22:08:30,903 - INFO - Epoch 1, Step 6/10 - Loss: 0.9666
+2026-01-11 22:08:31,906 - INFO - Epoch 1, Step 8/10 - Loss: 0.9790
+2026-01-11 22:08:32,907 - INFO - Epoch 1, Step 10/10 - Loss: 1.0196
+2026-01-11 22:08:32,907 - INFO - Epoch 1 completed. Validation Accuracy: 54.94%
+2026-01-11 22:08:32,907 - INFO - Epoch 2/2 started.
+2026-01-11 22:08:33,908 - INFO - Epoch 2, Step 2/10 - Loss: 0.9725
+2026-01-11 22:08:34,909 - INFO - Epoch 2, Step 4/10 - Loss: 1.0014
+2026-01-11 22:08:35,910 - INFO - Epoch 2, Step 6/10 - Loss: 0.9855
+2026-01-11 22:08:36,912 - INFO - Epoch 2, Step 8/10 - Loss: 0.9826
+2026-01-11 22:08:37,913 - INFO - Epoch 2, Step 10/10 - Loss: 0.9495
+2026-01-11 22:08:37,913 - INFO - Saving processing state to results/checkpoints\checkpoint_epoch_2.pth...
+2026-01-11 22:08:37,914 - INFO - Checkpoint saved.
+2026-01-11 22:08:37,914 - INFO - Epoch 2 completed. Validation Accuracy: 59.29%
+2026-01-11 22:08:37,914 - INFO - Training completed successfully.
+2026-01-11 22:08:37,914 - INFO - Saving processing state to results/checkpoints\final_model.pth...
+2026-01-11 22:08:37,915 - INFO - Checkpoint saved.

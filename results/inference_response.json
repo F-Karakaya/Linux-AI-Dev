@@ -1,0 +1,19 @@
+[
+    {
+        "command": "curl http://127.0.0.1:8080/health",
+        "response": {
+            "status": "healthy",
+            "service": "inference_api"
+        }
+    },
+    {
+        "command": "curl -X POST http://127.0.0.1:8080/predict ...",
+        "response": {
+            "request_id": "test_run_1",
+            "result": {
+                "class": "neutral",
+                "confidence": 0.58
+            }
+        }
+    }
+]

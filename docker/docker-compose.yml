@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  ai-app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: linux-ai-dev:latest
+    container_name: linux_ai_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../logs:/app/logs
+      - ../checkpoints:/app/checkpoints
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+    command: [ "inference" ]
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai_net
+
+  # Optional: Prometheus sidecar for monitoring
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    # volumes:
+    # - ../monitoring/prometheus_setup.md:/etc/prometheus/prometheus.yml:ro # Mapping doc as placeholder, real setup needs real config
+    ports:
+      - "9090:9090"
+    networks:
+      - ai_net
+
+networks:
+  ai_net:
+    driver: bridge
