@@ -1,26 +1,26 @@
-# Linux End-to-End AI Development, Deployment, and Monitoring
+# Linux End-to-End AI Development, Deployment and Monitoring
 
-**This repository demonstrates a complete production lifecycle for AI/ML systems on Linux.** It is designed to prove engineering competence in system-level operations, containerization, observability, and automated deployment of AI workloads, moving beyond simple notebook prototyping.
+**This repository demonstrates the production lifecycle for AI/ML systems on Linux.** It is designed for system-level operations, containerisation, observability and the automated deployment of AI workloads.
 
 ## Repository Structure
 
 - **`app/`**: Contains the core AI application logic (training loop and inference API).
-  - `train.py`: Simulates a robust PyTorch training loop with logging, checkpoints, and signal handling.
+  - `train.py`: Simulates a robust PyTorch training loop with logging, checkpoints and signal handling.
   - `inference.py`: FastAPI application serving model predictions with health checks.
   - `requirements.txt`: Minimal dependencies for production reproducibility.
 - **`bash/`**: Production-grade shell scripts for lifecycle management.
-  - `install_cuda.sh`: Verifies NVIDIA driver, CUDA toolkit, and GPU visibility.
+  - `install_cuda.sh`: Verifies NVIDIA driver, CUDA toolkit and GPU visibility.
   - `setup_env.sh`: Automates virtual environment creation and dependency installation.
   - `run_training.sh`: Launches background training processes with log redirection and PID tracking.
   - `cleanup.sh`: Safely removes temporary artifacts and cache files.
 - **`docker/`**: Containerization configuration following NVIDIA best practices.
   - `Dockerfile`: Multi-stage build using `nvidia/cuda` base images.
-  - `docker-compose.yml`: Orchestration for the AI service, network isolation, and resource implementation.
+  - `docker-compose.yml`: Orchestration for the AI service, network isolation and resource implementation.
   - `entrypoint.sh`: Flexible entrypoint handling both training and inference modes.
 - **`monitoring/`**: Observability tools for system and hardware metrics.
   - `cpu_mem_monitor.sh`: Lightweight bash-based logger for CPU/RAM usage.
-  - `gpu_monitor.sh`: Captures GPU utilization, memory, and power draw via `nvidia-smi`.
-  - `prometheus_setup.md`: Guide for integrating Prometheus, Node Exporter, and NVIDIA DCGM Exporter.
+  - `gpu_monitor.sh`: Captures GPU utilization, memory and power draw via `nvidia-smi`.
+  - `prometheus_setup.md`: Guide for integrating Prometheus, Node Exporter and NVIDIA DCGM Exporter.
 - **`deployment/`**: Strategies for production deployment.
   - `systemd_service.md`: Configuration for running the app as a managed system service.
   - `cron_jobs.md`: Automation patterns for retraining and maintenance.
